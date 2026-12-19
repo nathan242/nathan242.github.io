@@ -78,6 +78,7 @@ SOFTWARE.
                     <option value='single'>Single Colour</option>
                     <option value='rainbow'>Rainbow</option>
                     <option value='redorange'>Red-Orange</option>
+                    <option value='greenyellow'>Green-Yellow</option>
                     <option value='bluecyan'>Blue-Cyan</option>
                 </select>
             </p>
@@ -243,6 +244,20 @@ SOFTWARE.
                             }
                             break;
 
+                        case 'greenyellow':
+                            if (currGreen === 255 && currRed < 255) {
+                                currRed++;
+                            } else if (currGreen === 255 && currRed === 255) {
+                                currGreen--;
+                                currRed--;
+                            } else if (currGreen === 254 && currRed > 0) {
+                                currRed--;
+                            } else if (currGreen === 254 && currRed === 0) {
+                                currGreen++;
+                                currRed++;
+                            }
+                            break;
+
                         case 'bluecyan':
                             if (currBlue === 255 && currGreen < 255) {
                                 currGreen++;
@@ -276,6 +291,11 @@ SOFTWARE.
                     case 'rainbow':
                     case 'redorange':
                         setColour = '#ff0000';
+                        colour.disabled = true;
+                        break;
+
+                    case 'greenyellow':
+                        setColour = '#00ff00';
                         colour.disabled = true;
                         break;
 
